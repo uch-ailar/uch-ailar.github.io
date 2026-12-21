@@ -660,7 +660,9 @@ if (typeof module !== 'undefined') module.exports = ICONS;
       <div class="settings"><button class="chip ${S.offset ? 'on' : ''}" data-offset="1">${S.offset ? '✓ ' : ''}${X('shift')}</button><button class="chip" data-reset="1">${X('reset')}</button></div>
       <div class="note">${T('datesNote')}</div></footer>`;
     const gwOld = app.querySelector('.gridwrap'), keepX = gwOld ? gwOld.scrollLeft : null, keepY = window.scrollY;
+    const ae = document.activeElement, keepF = ae && app.contains(ae) && ae.tagName === 'INPUT' ? { sel: ae.dataset.custom ? `[data-custom="${ae.dataset.custom}"]` : ae.dataset.gname ? `[data-gname="${ae.dataset.gname}"]` : null, a: ae.selectionStart, b: ae.selectionEnd, grid: !!ae.closest('table') } : null;
     app.innerHTML = html;
+    if (keepF && keepF.sel && !focusId && !focusG) { const els = app.querySelectorAll(keepF.sel); const el = [...els].find(e => !!e.closest('table') === keepF.grid) || els[0]; if (el) { el.focus({ preventScroll: true }); try { el.setSelectionRange(keepF.a, keepF.b); } catch (e) {} } }
     const gwNew = app.querySelector('.gridwrap');
     if (gwNew) {
       const key = m.id + ':' + S.view;
