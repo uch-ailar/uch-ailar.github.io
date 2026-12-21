@@ -607,7 +607,7 @@ if (typeof module !== 'undefined') module.exports = ICONS;
           <div class="v"><div><b>${pct}%</b><span>${X('done')}</span></div></div></div></div>
       <div class="levels">${C.levels.map((l, i) => `<button data-lv="${i}" class="${i === li ? 'on' : ''}">${ico(l.id)}<b>${l[S.lang]}</b><span>${l['sub' + L()]}</span></button>`).join('')}</div>
       ${banner}</aside>
-      <main class="main"><div class="bar">
+      <main class="main">${window.__acctBanner ? window.__acctBanner() : ''}<div class="bar">
         <div class="seg"><button data-view="day" class="${S.view !== 'grid' ? 'on' : ''}">${X('today')}</button><button data-view="grid" class="${S.view === 'grid' ? 'on' : ''}">${X('month')}</button></div>
         ${S.view !== 'grid' ? `<div class="daynav"><button class="arr" data-d="-1" ${sel <= 1 ? 'disabled' : ''}>‹</button>
           <div class="d"><b class="${sel === today ? 'today' : ''}">${S.lang === 'ky' ? sel + '-күн' : 'День ' + sel}${special[sel] ? ' ☾' : ''}</b><span>${fmt(s0 + (sel - 1) * DAY, S.lang)}${sel === today ? ' · ' + X('today').toLowerCase() : ''}</span></div>
@@ -711,6 +711,12 @@ if (typeof module !== 'undefined') module.exports = ICONS;
 <script src="firebase-config.js"></script>
 <style>
 .acct { height: 34px; padding: 0 14px; border-radius: 999px; background: var(--acc); color: #fff; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.nudge { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 12px 12px 16px; border-radius: 16px; background: var(--soft); color: var(--acc); }
+.nudge p { flex: 1; font-size: 13px; line-height: 1.45; color: var(--ink); }
+.nudge svg { flex: none; }
+.nudge .nb { flex: none; height: 38px; padding: 0 16px; border-radius: 12px; background: var(--acc); color: #fff; font-weight: 700; font-size: 13px; }
+.nudge .nx { flex: none; width: 30px; height: 30px; border-radius: 50%; color: var(--muted); font-size: 18px; }
+@media (max-width: 440px) { .nudge { flex-wrap: wrap; } .nudge p { flex: 1 1 calc(100% - 80px); } .nudge .nb { margin-left: 34px; } }
 .acct.adm { background: var(--ink); color: #fff; text-decoration: none; }
 .acct.in { background: #fff; color: var(--ink); border: 1px solid var(--line); padding: 0 6px 0 4px; }
 .acct .av { width: 26px; height: 26px; border-radius: 50%; background: var(--acc); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
@@ -738,8 +744,8 @@ if (typeof module !== 'undefined') module.exports = ICONS;
 <script type="module">
 const cfg = window.FIREBASE_CONFIG;
 const T = {
-  ky: { login: 'Кирүү', title: 'Аккаунтка кирүү', sub: 'Кирсеңиз, белгилериңиз телефон, планшет жана ноутбук арасында синхрондолот.', google: 'Google менен кирүү', or: 'же email менен', email: 'Email', pass: 'Сырсөз (кеминде 6 белги)', signin: 'Кирүү', signup: 'Катталуу', toSignup: 'Аккаунт жокпу? Катталуу', toSignin: 'Аккаунт барбы? Кирүү', forgot: 'Сырсөздү унуттуңузбу?', resetSent: 'Сырсөздү жаңыртуу шилтемеси email\'ге жөнөтүлдү.', privacy: 'Кирсеңиз, email\'иңиз жана белгилериңиз трекердин иштеши үчүн сакталат; аларды трекердин автору гана көрө алат.', hint: 'Инстаграмдын ичинен ачсаңыз, Google менен кирүү иштебей калышы мүмкүн. Email менен кириңиз же шилтемени Safari/Chrome\'до ачыңыз.', signedAs: 'Сиз кирдиңиз:', out: 'Чыгуу', synced: 'синхрон', saving: 'сакталууда…', offline: 'офлайн', notConf: 'Синхрондоо азырынча орнотула элек — белгилер ушул түзмөктө гана сакталат.', close: 'Жабуу' },
-  ru: { login: 'Войти', title: 'Вход в аккаунт', sub: 'Войдите, чтобы отметки синхронизировались между телефоном, планшетом и ноутбуком.', google: 'Войти через Google', or: 'или по email', email: 'Email', pass: 'Пароль (минимум 6 символов)', signin: 'Войти', signup: 'Зарегистрироваться', toSignup: 'Нет аккаунта? Регистрация', toSignin: 'Есть аккаунт? Войти', forgot: 'Забыли пароль?', resetSent: 'Ссылка для сброса пароля отправлена на email.', privacy: 'При входе ваш email и отметки сохраняются для работы трекера; их видит только автор трекера.', hint: 'Если вы открыли ссылку внутри Instagram, вход через Google может не сработать. Войдите по email или откройте ссылку в Safari/Chrome.', signedAs: 'Вы вошли как:', out: 'Выйти', synced: 'синхр.', saving: 'сохранение…', offline: 'офлайн', notConf: 'Синхронизация пока не настроена — отметки хранятся только на этом устройстве.', close: 'Закрыть' },
+  ky: { login: 'Кирүү', title: 'Аккаунтка кирүү', sub: 'Кирсеңиз, белгилериңиз телефон, планшет жана ноутбук арасында синхрондолот.', google: 'Google менен кирүү', or: 'же email менен', email: 'Email', pass: 'Сырсөз (кеминде 6 белги)', signin: 'Кирүү', signup: 'Катталуу', toSignup: 'Аккаунт жокпу? Катталуу', toSignin: 'Аккаунт барбы? Кирүү', forgot: 'Сырсөздү унуттуңузбу?', resetSent: 'Сырсөздү жаңыртуу шилтемеси email\'ге жөнөтүлдү.', nudge: 'Белгилериң азыр ушул түзмөктө гана сакталууда. Телефон, планшет жана ноутбукта көрүү жана жоготпоо үчүн аккаунтка кир.', nudgeBtn: 'Кирүү', privacy: 'Кирсеңиз, email\'иңиз жана белгилериңиз трекердин иштеши үчүн сакталат; аларды трекердин автору гана көрө алат.', hint: 'Инстаграмдын ичинен ачсаңыз, Google менен кирүү иштебей калышы мүмкүн. Email менен кириңиз же шилтемени Safari/Chrome\'до ачыңыз.', signedAs: 'Сиз кирдиңиз:', out: 'Чыгуу', synced: 'синхрон', saving: 'сакталууда…', offline: 'офлайн', notConf: 'Синхрондоо азырынча орнотула элек — белгилер ушул түзмөктө гана сакталат.', close: 'Жабуу' },
+  ru: { login: 'Войти', title: 'Вход в аккаунт', sub: 'Войдите, чтобы отметки синхронизировались между телефоном, планшетом и ноутбуком.', google: 'Войти через Google', or: 'или по email', email: 'Email', pass: 'Пароль (минимум 6 символов)', signin: 'Войти', signup: 'Зарегистрироваться', toSignup: 'Нет аккаунта? Регистрация', toSignin: 'Есть аккаунт? Войти', forgot: 'Забыли пароль?', resetSent: 'Ссылка для сброса пароля отправлена на email.', nudge: 'Сейчас отметки сохраняются только на этом устройстве. Войдите, чтобы видеть их на телефоне, планшете и ноутбуке и не потерять.', nudgeBtn: 'Войти', privacy: 'При входе ваш email и отметки сохраняются для работы трекера; их видит только автор трекера.', hint: 'Если вы открыли ссылку внутри Instagram, вход через Google может не сработать. Войдите по email или откройте ссылку в Safari/Chrome.', signedAs: 'Вы вошли как:', out: 'Выйти', synced: 'синхр.', saving: 'сохранение…', offline: 'офлайн', notConf: 'Синхронизация пока не настроена — отметки хранятся только на этом устройстве.', close: 'Закрыть' },
 };
 const t = k => T[(window.__uch && window.__uch.lang()) || 'ky'][k];
 const ERR = {
@@ -767,6 +773,11 @@ window.__acctHTML = () => {
   return (isAdm ? `<a class="acct adm" href="panel.html">${(window.__uch && window.__uch.lang()) === 'ru' ? 'Админ' : 'Админ'}</a>` : '') + `<button class="acct in" data-acct="open" aria-label="${esc(user.email || '')}"><span class="av">${esc(ch)}</span><span class="st">${t(status)}</span></button>`;
 };
 const rerender = () => window.__uch && window.__uch.render();
+let nudgeHidden = false;
+window.__acctBanner = () => {
+  if (user || nudgeHidden || !cfg || !fb) return '';
+  return `<div class="nudge"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 9a4 4 0 0 1-.5 9z"/><path d="M12 12v5M9.5 14.5 12 12l2.5 2.5"/></svg><p>${t('nudge')}</p><button class="nb" data-acct="open">${t('nudgeBtn')}</button><button class="nx" data-acct="hidenudge" aria-label="×">×</button></div>`;
+};
 
 function drawModal(msg, isErr) {
   if (!cfg || !fb) { body.innerHTML = `<h3 id="authTitle">${t('title')}</h3><p class="sub">${t('notConf')}</p><button class="main" data-acct="close">${t('close')}</button>`; return; }
@@ -796,6 +807,7 @@ document.addEventListener('click', async e => {
   const a = b.dataset.acct;
   if (a === 'open') open();
   else if (a === 'close') close();
+  else if (a === 'hidenudge') { nudgeHidden = true; rerender(); }
   else if (a === 'mode') { mode = mode === 'signin' ? 'signup' : 'signin'; drawModal(); }
   else if (a === 'google') {
     const p = new fb.GoogleAuthProvider();
