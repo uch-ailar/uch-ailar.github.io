@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Админ: впишите сюда свой Google-email (тот же, что в firebase-config.js)
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['PASTE_YOUR_GMAIL@gmail.com'];
+    }
+
+    match /users/{uid} {
+      // Каждый читает и пишет только свой документ
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid
+                   && (request.resource == null || !('data' in request.resource.data) || request.resource.data.data.size() < 500000);
+      // Админ может только читать всех (для admin.html)
+      allow read: if isAdmin();
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}
