@@ -25,7 +25,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .top { display: flex; align-items: center; justify-content: space-between; }
 .brand { font-family: Cormorant; font-weight: 600; font-size: 28px; line-height: 1; }
 .brand small { display: block; font-family: Manrope; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-top: 4px; }
-.topr { display: flex; align-items: center; gap: 8px; }
+.topr { display: flex; align-items: center; gap: 6px; flex: none; }
+.brand { white-space: nowrap; }
+@media (max-width: 440px) { .brand { font-size: 23px; } .brand small { letter-spacing: .1em; font-size: 9px; } .acct.in .st { display: none; } .acct.in { padding: 0 4px; } .acct { padding: 0 11px; } .seg button { padding: 6px 10px; } }
 .seg { display: inline-flex; background: #EFEAE0; border-radius: 999px; padding: 3px; }
 .seg button { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
 .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
@@ -523,7 +525,7 @@ if (typeof module !== 'undefined') module.exports = ICONS;
   let mi = autoMonth();
   let sel = null; // selected day in day view
   let pendingReset = false;
-  let focusId = null, focusG = null, pendingDelG = null;
+  let focusId = null, focusG = null, pendingDelG = null, gridKey = null;
   const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   function findCustom(m, id) { for (const g in S.ci[m.id]) { const i = S.ci[m.id][g].findIndex(c => c.id === id); if (i >= 0) return [g, i]; } return null; }
 
@@ -656,7 +658,16 @@ if (typeof module !== 'undefined') module.exports = ICONS;
       <div class="quote q2">${T('balkhi')}<small>— ${T('balkhiSrc')}</small></div>
       <div class="settings"><button class="chip ${S.offset ? 'on' : ''}" data-offset="1">${S.offset ? '✓ ' : ''}${X('shift')}</button><button class="chip" data-reset="1">${X('reset')}</button></div>
       <div class="note">${T('datesNote')}</div></footer>`;
+    const gwOld = app.querySelector('.gridwrap'), keepX = gwOld ? gwOld.scrollLeft : null, keepY = window.scrollY;
     app.innerHTML = html;
+    const gwNew = app.querySelector('.gridwrap');
+    if (gwNew) {
+      const key = m.id + ':' + S.view;
+      if (keepX !== null && gridKey === key) gwNew.scrollLeft = keepX;
+      else { const td = gwNew.querySelector('th.td'), lab = gwNew.querySelector('th.lab'); if (td) gwNew.scrollLeft = Math.max(0, td.offsetLeft - (lab ? lab.offsetWidth : 0) - 60); }
+      gridKey = key;
+    } else gridKey = null;
+    if (Math.abs(window.scrollY - keepY) > 2) window.scrollTo(0, keepY);
     if (focusId) { const el = app.querySelector(`[data-custom="${focusId}"]`); if (el) el.focus(); focusId = null; }
     if (focusG) { const el = app.querySelector(`[data-gname="${focusG}"]`); if (el) el.focus(); focusG = null; }
   }
@@ -699,6 +710,7 @@ if (typeof module !== 'undefined') module.exports = ICONS;
 <script src="firebase-config.js"></script>
 <style>
 .acct { height: 34px; padding: 0 14px; border-radius: 999px; background: var(--acc); color: #fff; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.acct.adm { background: var(--ink); color: #fff; text-decoration: none; }
 .acct.in { background: #fff; color: var(--ink); border: 1px solid var(--line); padding: 0 6px 0 4px; }
 .acct .av { width: 26px; height: 26px; border-radius: 50%; background: var(--acc); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
 .acct .st { font-size: 11px; color: var(--muted); font-weight: 600; padding-right: 6px; }
@@ -750,7 +762,8 @@ const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 window.__acctHTML = () => {
   if (!user) return `<button class="acct" data-acct="open">${t('login')}</button>`;
   const ch = ((user.displayName || user.email || '?').trim()[0] || '?').toUpperCase();
-  return `<button class="acct in" data-acct="open" aria-label="${esc(user.email || '')}"><span class="av">${esc(ch)}</span><span class="st">${t(status)}</span></button>`;
+  const isAdm = (window.ADMIN_EMAILS || []).map(e => e.toLowerCase()).includes((user.email || '').toLowerCase());
+  return (isAdm ? `<a class="acct adm" href="panel.html">${(window.__uch && window.__uch.lang()) === 'ru' ? 'Админ' : 'Админ'}</a>` : '') + `<button class="acct in" data-acct="open" aria-label="${esc(user.email || '')}"><span class="av">${esc(ch)}</span><span class="st">${t(status)}</span></button>`;
 };
 const rerender = () => window.__uch && window.__uch.render();
 

@@ -10,4 +10,4 @@ window.FIREBASE_CONFIG = {
 
 // Ваш Google-аккаунт (email), которому открыта страница admin.html.
 // Такой же email нужно вписать в firestore.rules.
-window.ADMIN_EMAILS = ["PASTE_YOUR_GMAIL@gmail.com"];
+window.ADMIN_EMAILS = ["aigerimmbakasova@gmail.com"];

@@ -1,6 +1,6 @@
 # Үч айлар — трекер с синхронизацией
 
-Файлы для GitHub Pages: `index.html`, `admin.html`, `firebase-config.js`, `manifest.json`, `icon-192.png`, `icon-512.png`.
+Файлы для GitHub Pages: `index.html`, `panel.html`, `firebase-config.js`, `manifest.json`, `icon-192.png`, `icon-512.png`.
 `firestore.rules` — правила базы, их вставляют в Firebase (в репозиторий можно тоже положить).
 
 ## 1. Firebase (≈10 минут)
@@ -33,13 +33,13 @@ Firebase → **Authentication → Settings → Authorized domains → Add domain
   внутри Instagram — сначала «Открыть в браузере». «Позже» — снова через 3 дня; «Больше не показывать» — навсегда.
   Если приложение уже открыто с экрана «Домой», окно не появляется.
 
-## Админ-страница (admin.html)
+## Админ-страница (panel.html)
 Показывает, кто зарегистрировался: email, имя, способ входа, дата регистрации, последний визит, язык,
 уровень и прогресс по каждому месяцу, сколько своих целей. Есть поиск, сортировка и «Скачать CSV».
 
 1. В `firebase-config.js` в строке `ADMIN_EMAILS` впишите свой Gmail (маленькими буквами).
 2. В `firestore.rules` в функции `isAdmin()` впишите тот же Gmail → вставьте правила в Firebase → **Publish**.
-3. Откройте `https://<имя>.github.io/uch-ailar/admin.html` → «Войти через Google» этим Gmail.
+3. Откройте `https://<имя>.github.io/uch-ailar/panel.html` → «Войти через Google» этим Gmail.
 
 Другие люди эту страницу открыть могут, но увидят «Нет доступа»: правила базы не отдают им чужие данные.
 В списке только те, кто вошёл в аккаунт. Кто пользуется без входа, хранит отметки у себя в браузере.
