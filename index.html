@@ -304,6 +304,7 @@ const CONTENT = {
       quoteKy: '«Аллахтын алдында айлардын саны — он эки… Алардын төртөө — ыйык айлар.»',
       quoteRu: '«Число месяцев у Аллаха — двенадцать… Четыре из них — запретные (священные).»',
       srcKy: 'Тообо сүрөсү, 36-аят', srcRu: 'Сура «Покаяние», 9:36',
+      noteQKy: 'Төрт ыйык ай — Зулкаада, Зулхижжа, Мухаррам жана Ражаб (Бухари, Муслим)', noteQRu: 'Четыре запретных месяца — Зуль-каада, Зуль-хиджа, Мухаррам и Раджаб (аль-Бухари, Муслим)',
       plan: [
         ['ontime',    {ky:'убагында', ru:'вовремя'}, [30,30,30]],
         ['tahajjud',  null, [4,8,25]],
@@ -410,7 +411,7 @@ const CONTENT = {
   ],
   ui: {
     ky: {
-      title: 'Үч айлар', pdfTitle: 'Ыйык үч айлар', subtitle: 'Ражаб · Шаабан · Рамазан',
+      title: 'Үч айлар', pdfTitle: 'Үч айлар', subtitle: 'Ражаб · Шаабан · Рамазан',
       motto: 'Эк. Сугар. Жый.',
       balkhi: '«Ражаб — үрөн эгүү айы, Шаабан — сугаруу айы, Рамазан — түшүм жыйноо айы.»',
       balkhiSrc: 'Абу Бакр аль-Балхи',
@@ -425,7 +426,7 @@ const CONTENT = {
       results: 'Жыйынтык', tracker: 'Трекер',
     },
     ru: {
-      title: 'Үч айлар', pdfTitle: 'Священные три месяца', subtitle: 'Раджаб · Шаабан · Рамазан',
+      title: 'Үч айлар', pdfTitle: 'Три месяца', subtitle: 'Раджаб · Шаабан · Рамазан',
       motto: 'Посей. Полей. Собери.',
       balkhi: '«Раджаб — месяц посева, Шаабан — месяц полива, Рамазан — месяц сбора урожая.»',
       balkhiSrc: 'Абу Бакр аль-Балхи',
@@ -652,7 +653,7 @@ if (typeof module !== 'undefined') module.exports = ICONS;
     }
 
     html += `</main>
-      <footer class="foot"><div class="quote q1">${m['quote' + L()]}<small>— ${m['src' + L()]}</small></div>
+      <footer class="foot"><div class="quote q1">${m['quote' + L()]}<small>— ${m['src' + L()]}</small>${m['noteQ' + L()] ? `<small style="color:var(--ink)">${m['noteQ' + L()]}</small>` : ''}</div>
       <ul class="extras">${m['extras' + L()].map(e => `<li>${e}</li>`).join('')}${m.nights.filter(x => x.whenKy).map(x => `<li><b>${x[S.lang]}</b> — ${x['when' + L()]}</li>`).join('')}</ul>
       <div class="dua"><div class="ar">${C.duaAr}</div><div class="tr">${T('dua')}</div><div class="mn">${T('duaMeaning')}</div></div>
       <div class="quote q2">${T('balkhi')}<small>— ${T('balkhiSrc')}</small></div>
