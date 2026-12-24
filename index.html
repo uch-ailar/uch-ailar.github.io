@@ -246,10 +246,24 @@ table.g td.sum.full { color: var(--acc); }
   .gridview .foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 36px; margin-top: 10px; }
   .gridview .foot .q1 { text-align: left; }
 }
+.glab { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; border-bottom: 1px dashed #CFC8BA; }
+.glab .i { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.2px solid var(--acc); color: var(--acc); font-size: 9px; font-weight: 800; line-height: 12px; text-align: center; font-style: normal; }
+#sayPop { position: fixed; inset: 0; z-index: 90; background: rgba(43,42,38,.35); display: none; align-items: flex-end; justify-content: center; }
+#sayPop.on { display: flex; }
+#sayPop .box { background: #FBF8F2; width: 100%; max-width: 520px; border-radius: 22px 22px 0 0; padding: 26px 24px 30px; position: relative; max-height: 80vh; overflow: auto; box-shadow: 0 -10px 40px rgba(0,0,0,.12); }
+@media (min-width: 700px) { #sayPop { align-items: center; } #sayPop .box { border-radius: 22px; } }
+#sayPop .x { position: absolute; right: 14px; top: 12px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #EFE9DD; font-size: 20px; color: #5E5A52; cursor: pointer; }
+#sayPop .nm { font-family: 'Cormorant Garamond', Cormorant, serif; font-weight: 600; font-size: 30px; padding-right: 40px; }
+#sayPop .ct { font-size: 13px; font-weight: 700; color: var(--acc); letter-spacing: .04em; margin-top: 4px; }
+#sayPop .v { margin-top: 18px; padding: 14px 16px; background: #fff; border-radius: 14px; border: 1px solid #ECE5D8; }
+#sayPop .v + .v { margin-top: 10px; }
+#sayPop .sy { font-size: 18px; font-style: italic; color: var(--acc); line-height: 1.45; font-weight: 600; }
+#sayPop .mn { font-size: 14px; color: #6E695F; margin-top: 6px; line-height: 1.45; }
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<div id="sayPop" role="dialog" aria-modal="true"><div class="box"></div></div>
 <div class="toast" id="toast"></div>
 <script>
 // Shared content for the PDF and the web app: "Үч ай / Три месяца"
@@ -284,7 +298,7 @@ const CONTENT = {
     sadaqa:      { g: 'deeds', ky: 'Садака', ru: 'Садака' },
     iftar:       { g: 'deeds', ky: 'Ифтар берүү', ru: 'Угостить ифтаром', unit: 'person' },
     itikaf:      { g: 'deeds', ky: 'Итикаф', ru: 'Итикаф', unit: 'day' },
-    istighfar:   { g: 'dhikr', ky: 'Истигфар', ru: 'Истигфар', sayKy: 'Астагфируллаах / Астагфируллаахал-ъазыйм / Астагфируллааха ва атуубу илайх', sayRu: 'Астагфируллах / Астагфируллахаль-‘азым / Астагфируллаха ва атубу иляйх', meanKy: 'Аллахтан кечирим сурайм / Улуу Аллахтан кечирим сурайм / Аллахтан кечирим сурап, Ага тообо кылам', meanRu: 'Прошу прощения у Аллаха / …у Великого Аллаха / …и каюсь перед Ним' },
+    istighfar:   { g: 'dhikr', ky: 'Истигфар', ru: 'Истигфар', sayKy: 'Астагфируллаах / Астагфируллаахал-ъазыйм / Астагфируллааха ва атуубу илайх', sayRu: 'Астагфируллах / Астагфируллахаль-‘азым / Астагфируллаха ва атубу иляйх', meanKy: 'Аллахтан кечирим сурайм / Улуу Аллахтан кечирим сурайм / Аллахтан кечирим сурап, Ага тообо кылам', meanRu: 'Прошу прощения у Аллаха / Прошу прощения у Великого Аллаха / Прошу прощения у Аллаха и каюсь перед Ним' },
     salawat:     { g: 'dhikr', ky: 'Салават', ru: 'Салават', sayKy: 'Аллаахумма солли ъалаа саййидинаа Мухаммад', sayRu: 'Аллахумма салли ‘аля саййидина Мухаммад', meanKy: 'Оо, Аллах! Мухаммад пайгамбарга салават жана ырайым жаадыр', meanRu: 'О Аллах, благослови нашего господина Мухаммада' },
     kalima:      { g: 'dhikr', ky: 'Келме-и тайиба', ru: 'Калима-тайиба', sayKy: 'Ла илааха иллаллоох, Мухаммадур Расулуллоох', sayRu: 'Ля иляха илляллах, Мухаммадур-Расулюллах', meanKy: 'Аллахтан башка сыйынууга татыктуу эч ким жок, Мухаммад — Аллахтын Элчиси', meanRu: 'Нет божества, кроме Аллаха, Мухаммад — посланник Аллаха' },
     subhan:      { g: 'dhikr', ky: 'Субханаллоох', ru: 'Субханаллах', sayKy: 'Субханаллоохи ва бихамдихи, субханаллоохил-ъазыйм', sayRu: 'Субханаллахи ва бихамдихи, субханаллахиль-‘азым', meanKy: 'Аллах бардык кемчиликтен аруу, Ага мактоо болсун; Улуу Аллах бардык кемчиликтен аруу', meanRu: 'Пречист Аллах и хвала Ему, пречист Аллах Великий' },
@@ -642,7 +656,7 @@ if (typeof module !== 'undefined') module.exports = ICONS;
         body += `<tr class="gr"><td class="lab ${isCG(g) ? 'cg' : ''}" style="color:var(--acc)">${groupHead(m, g)}</td><td colspan="${n + 1}"></td></tr>`;
         for (const r of list) {
           const a = checks(m, r.id), c = a.length;
-          body += `<tr><td class="lab" ${r.it['mean' + L()] ? `title="${esc(r.it['say' + L()])}"` : ''}>${r.custom ? `<span class="gcust"><input class="gin" data-custom="${r.id}" value="${esc(r.name || '')}" placeholder="${X('customPh')}"><button class="gdel" data-del="${r.id}" aria-label="×">×</button></span>` : r.it[S.lang]}</td>`;
+          body += `<tr><td class="lab">${r.custom ? `<span class="gcust"><input class="gin" data-custom="${r.id}" value="${esc(r.name || '')}" placeholder="${X('customPh')}"><button class="gdel" data-del="${r.id}" aria-label="×">×</button></span>` : (r.it['say' + L()] ? `<button class="glab" data-say="${r.id}">${r.it[S.lang]}<span class="i">i</span></button>` : r.it[S.lang])}</td>`;
           for (let d = 1; d <= n; d++) body += `<td class="c ${special[d] ? 'sp' : ''}"><button data-cell="${r.id}" data-day="${d}" class="${a.includes(d) ? 'on' : ''} ${d > today ? 'fut' : ''}">${ico('check')}</button></td>`;
           body += `<td class="sum ${c >= r.target ? 'full' : ''}">${r.custom ? `<span class="sumc">${Math.min(c, r.target)}/</span>${stepper(m, r, 'gstp')}` : `${Math.min(c, r.target)}/${r.target}`}</td></tr>`;
         }
@@ -675,7 +689,18 @@ if (typeof module !== 'undefined') module.exports = ICONS;
     if (focusG) { const el = app.querySelector(`[data-gname="${focusG}"]`); if (el) el.focus(); focusG = null; }
   }
 
+  const sayPop = document.getElementById('sayPop');
+  function openSay(id) {
+    const m = C.months[mi], r = rowsOf(m).find(x => x.id === id); if (!r) return;
+    const say = (r.it['say' + L()] || '').split(' / '), mean = (r.it['mean' + L()] || '').split(' / ');
+    sayPop.querySelector('.box').innerHTML = `<button class="x" data-sayx="1" aria-label="×">×</button><div class="nm">${esc(r.it[S.lang])}</div>${r.text ? `<div class="ct">${esc(r.text)}</div>` : ''}` +
+      say.map((t, i) => `<div class="v"><div class="sy">${esc(t)}</div>${mean[i] ? `<div class="mn">${esc(mean[i])}</div>` : ''}</div>`).join('');
+    sayPop.classList.add('on');
+  }
+  sayPop.addEventListener('click', e => { if (e.target === sayPop || e.target.closest('[data-sayx]')) sayPop.classList.remove('on'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') sayPop.classList.remove('on'); });
   document.addEventListener('click', e => {
+    const sb = e.target.closest('[data-say]'); if (sb) { openSay(sb.dataset.say); return; }
     const b = e.target.closest('[data-tgt],[data-add],[data-addg],[data-delg],[data-del],[data-lang],[data-m],[data-lv],[data-view],[data-d],[data-item],[data-cell],[data-offset],[data-reset]');
     if (!b) return;
     const m = C.months[mi];
